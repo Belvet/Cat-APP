@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Cat Facts App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Curious Cat Facts 🐱</h1>
+    <div id="fact" class="fact">Loading...</div>
+    <button id="reload">Mew Fact</button>
+  </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      async function loadFact() {
+        const el = document.getElementById("fact");
+        el.textContent = "Cargando...";
+        try {
+          const res = await fetch("/api/dolar");
+          const data = await res.json();
+          el.textContent = data.fact || "No se pudo obtener el dato.";
+        } catch (e) {
+          el.textContent = "Error de conexión.";
+        }
+      }
+      document.getElementById("reload").addEventListener("click", function() {
+        const container = document.querySelector(".container");
+        container.classList.add("wiggly");
+        setTimeout(() => container.classList.remove("wiggly"), 600);
+        loadFact();
+      });
+      loadFact();
+    });
+  </script>
+</body>
+</html>
